@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoPontue - Faça o bem. Ganhe pontos.</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* NAVBAR BLUR */
+      .navbar-blur {
+        background: rgba(255, 255, 255, 0.35) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .btn-login {
+        background-color: #2ecc71;
+        color: #fff !important;
+        padding: 6px 18px;
+        border-radius: 40px;
+        font-weight: 600;
+      }
+      .btn-login:hover {
+        background-color: #27ae60;
+      }
+
+      /* HERO */
+      .hero {
+        background: url("https://images.unsplash.com/photo-1508873535684-277a3cbcc4e5?auto=format&fit=crop&w=1200&q=60")
+          center/cover no-repeat;
+        height: 70vh;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        position: relative;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+      }
+      .hero .content {
+        position: relative;
+        z-index: 10;
+      }
+
+      /* CARDS */
+      .info-card {
+        border-radius: 20px;
+        padding: 25px;
+        background: #ffffff;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+      .info-card:hover {
+        transform: translateY(-6px);
+      }
+
+      .counter-area {
+        background: #eafee5;
+        padding: 60px 0;
+      }
+
+      .counter-box {
+        font-size: 40px;
+        font-weight: 800;
+        color: #2ecc71;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light py-3 navbar-blur fixed-top"
+    >
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img src="assets/logo.png" height="45" />
+          <span class="ms-2 fw-bold text-dark">EcoPontue</span>
+        </a>
+
+        <!-- OFFCANVAS BUTTON MOBILE -->
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menuMobile"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU DESKTOP -->
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto align-items-center gap-3">
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#">Rank</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#">Desafios</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn-login" href="#">Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- OFFCANVAS MOBILE -->
+    <div
+      class="offcanvas offcanvas-start text-bg-dark"
+      tabindex="-1"
+      id="menuMobile"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Rank</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#">Desafios</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn-login mt-3 d-inline-block" href="#">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container text-center content">
+        <h1 class="display-4 fw-bold">Ajude o planeta. Ganhe pontos.</h1>
+        <p class="lead">
+          Registre coletas de lixo, complete desafios e suba no ranking eco!
+        </p>
+
+        <a href="#" class="btn btn-success btn-lg rounded-pill px-5 mt-3"
+          >Começar Agora</a
+        >
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="container my-5">
+      <h2 class="text-center fw-bold mb-4">Como Funciona?</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="info-card text-center">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png"
+              width="70"
+            />
+            <h4 class="mt-3 fw-bold">1. Recolha o Lixo</h4>
+            <p>Ajude o meio ambiente coletando resíduos recicláveis.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-card text-center">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/1048/1048941.png"
+              width="70"
+            />
+            <h4 class="mt-3 fw-bold">2. Envie uma Foto</h4>
+            <p>
+              Tire uma foto comprovando a coleta. A IA valida automaticamente.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-card text-center">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/9298/9298980.png"
+              width="70"
+            />
+            <h4 class="mt-3 fw-bold">3. Ganhe Pontos</h4>
+            <p>Suba no ranking, complete desafios e ganhe conquistas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTADORES -->
+    <section class="counter-area text-center">
+      <div class="container">
+        <h2 class="fw-bold mb-4">Impacto do EcoPontue</h2>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="counter-box">12.450</div>
+            <p>Itens coletados</p>
+          </div>
+
+          <div class="col-md-4">
+            <div class="counter-box">3.980</div>
+            <p>Usuários ativos</p>
+          </div>
+
+          <div class="col-md-4">
+            <div class="counter-box">27</div>
+            <p>Mutirões realizados</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
