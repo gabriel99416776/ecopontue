@@ -262,13 +262,26 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
     </style>
 
     <div class="container-recompensas">
-<?php $query = "SELECT pontos_ganhos FROM users" ?>
-        <!-- SALDO DO USUÁRIO -->
-        <div class="saldo-box">
-            <p>Seu saldo de pontos</p>
-            <h1>2.450 pts</h1>
-        </div>
+        <?php
 
+        $query = $conn->prepare("SELECT * FROM users WHERE id = ?");;
+        $query->bind_param("i", $_SESSION['id_user']);
+        $query->execute();
+        $result = $query->get_result();
+
+        if ($result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+
+
+
+        ?>
+                <!-- SALDO DO USUÁRIO -->
+                <div class="saldo-box">
+                    <p>Seu saldo de pontos</p>
+                    <h1><?= $row['pontos_gerais'] ?> pts</h1>
+                </div>
+        <?php }
+        } ?>
         <!-- LISTA DE RECOMPENSAS -->
         <div class="rewards-grid">
 
