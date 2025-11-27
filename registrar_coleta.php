@@ -168,51 +168,7 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
 
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-
-            <!-- LOGO -->
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="assets/logo.png">
-
-            </a>
-
-            <!-- BOTÃO OFFCANVAS (aparece no mobile) -->
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <!-- MENU NORMAL (desktop) -->
-            <div class="collapse navbar-collapse">
-                <ul class="navbar-nav ms-auto align-items-center gap-3">
-                    <li class="nav-item"><a class="nav-link" href="#">Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Rank</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Desafios</a></li>
-                    <li class="nav-item dropdown">
-                        <?php if ($logado) { ?>
-
-                            <a class="btn-login dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                                <?= $_SESSION['nome_user'] ?>
-                            </a>
-
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="painel.php">Painel</a></li>
-                                <li><a class="dropdown-item text-danger" href="logout.php">Sair</a></li>
-                            </ul>
-
-                        <?php } else { ?>
-
-                            <a class="btn-login" href="login.php">Login</a>
-
-                        <?php } ?>
-                    </li>
-
-                </ul>
-            </div>
-
-        </div>
-    </nav>
+    <?php include 'menu.php'; ?>
 
     <!-- OFFCANVAS MENU MOBILE -->
     <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="menuMobile">
@@ -279,18 +235,18 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
                         <!-- BOTÃO EXCLUIR FOTO -->
                         <button type="button" id="btnExcluirFoto"
                             style="
-                position:absolute;
-                top:-8px; right:-8px;
-                background:red; 
-                color:#fff; 
-                border:none; 
-                border-radius:50%;
-                width:30px;
-                height:30px;
-                font-weight:bold;
-                cursor:pointer;
-                box-shadow:0 0 8px rgba(0,0,0,.5);
-            ">
+                                    position:absolute;
+                                    top:-8px; right:-8px;
+                                    background:red; 
+                                    color:#fff; 
+                                    border:none; 
+                                    border-radius:50%;
+                                    width:30px;
+                                    height:30px;
+                                    font-weight:bold;
+                                    cursor:pointer;
+                                    box-shadow:0 0 8px rgba(0,0,0,.5);
+                                ">
                             X
                         </button>
                     </div>
@@ -313,8 +269,8 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
                 $query->bind_param("i", $_SESSION['id_user']);
                 $query->execute();
                 $result = $query->get_result();
-                while ($row = $result->fetch_assoc()) {
 
+                if ($result->num_rows > 0) {
                 ?>
                     <table class="table">
                         <thead>
@@ -327,27 +283,72 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
                                 <th scope="col">Status</th>
                             </tr>
                         </thead>
+
                         <tbody class="table-group-divider">
-                            <tr>
-                                <th scope="row"><?= $row['id'] ?></th>
-                                <td><?= $row['tipo_material'] ?></td>
-                                <td><?= $row['data'] ?></td>
-                                <td>
-                                    <button class="btn btn-primary verFoto"
-                                        data-foto="<?= $row['foto64'] ?>">
-                                        Ver Foto
-                                    </button>
-                                </td>
+                            <?php while ($row = $result->fetch_assoc()) {
 
-                                <td><?= $row['pontos_ganhos'] ?></td>
-                                <td><?= $row['status'] ?></td>
+                                if ($row['status'] === 'aprovado') {
+                                    $row['cor'] = 'table-success';
+                                } elseif ($row['status'] === 'pendente') {
+                                    $row['cor'] = 'table-warning';
+                                } elseif ($row['status'] === 'reprovado') {
+                                    $row['cor'] = 'table-danger';
+                                }
+                            ?>
 
-                            </tr>
+                                <tr class="<?= $row['cor'] ?>">
+                                    <th scope="row"><?= $row['id'] ?></th>
+                                    <td><?= $row['tipo_material'] ?></td>
+                                    <td><?= $row['data'] ?></td>
+                                    <td>
+                                        <button class="btn verFoto" style="font-size: 14px; padding: 7px; width: 50%; background-color: #00ADE6; color: #fff; font-weight: bold; letter-spacing: 1px;"
+                                            data-foto="<?= $row['foto64'] ?>">
+                                            Ver Foto
+                                        </button>
+                                    </td>
+                                    <td><?= $row['pontos_ganhos'] ?></td>
+                                    <?php if ($row['status'] === 'reprovado') { ?>
+                                        <td><?= $row['status'] ?><button type="button" id="liveToastBtn" class="btn btn-danger btn-sm" style="margin-left:30px;">
+                                                Ver Motivo da Reprovação
+                                            </button>
 
+
+                                            <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                                                <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                                                    <div class="toast-header">
+                                                        <img src="assets/logo.png" class="rounded me-2" alt="..." style="width: 100px; height: 30px;">
+                                                        <strong class="me-auto">Motivo</strong>
+                                                        <small>11 mins ago</small>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="toast-body">
+                                                        <?= $row['obs_status'] ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    <?php } else { ?>
+                                        <td><?= $row['status'] ?></td>
+                                    <?php } ?>
+
+
+                                </tr>
+                            <?php } ?>
                         </tbody>
                     </table>
+
+                <?php } else { ?>
+
+                    <div class="alert alert-danger d-flex align-items-center" role="alert">
+                        <svg class="bi flex-shrink-0 me-2" width="20" height="20" role="img" aria-label="Danger:">
+                            <use xlink:href="#exclamation-triangle-fill" />
+                        </svg>
+                        <div>Você ainda não possui coletas registradas.</div>
+                    </div>
+
                 <?php } ?>
             </div>
+
 
         <?php } else { ?>
 
@@ -413,6 +414,16 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
             document.getElementById("cameraInput").value = "";
             document.getElementById("previewArea").style.display = "none";
             document.getElementById("btnAbrirCamera").innerText = "📸 Tirar Foto";
+        });
+
+
+
+        document.querySelectorAll("#liveToastBtn").forEach(botao => {
+            botao.addEventListener("click", function() {
+                const toastLive = document.getElementById("liveToast");
+                const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLive);
+                toastBootstrap.show();
+            });
         });
     </script>
 
