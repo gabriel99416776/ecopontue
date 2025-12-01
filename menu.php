@@ -1,3 +1,18 @@
+<style>
+    @media (max-width: 900px) {
+        body {
+            padding-top: 100px;
+        }
+       .navbar .navbar-brand img {
+           width: 250px;
+       }  
+       .navbar-toggler{
+        background-color: #21561F;
+       } 
+    }
+    
+</style>  
+  
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg navbar-dark">
       <div class="container">

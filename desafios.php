@@ -372,145 +372,147 @@ if (isset($_POST['finalizar'])) {
 
     <div id="toast"></div>
     <div class="desafios-container">
-
-        <h2 class="titulo-desafios">🔥 Desafios do Dia</h2>
-
-        <!-- DESAFIO 1 -->
         <?php
-        $query = "SELECT * FROM desafios";
-        $result = mysqli_query($conn, $query);
+        if ($logado) {
+        ?>
+            <h2 class="titulo-desafios">🔥 Desafios do Dia</h2>
 
-        if ($result && mysqli_num_rows($result) > 0) {
-            while ($row = mysqli_fetch_assoc($result)) {
+            <!-- DESAFIO 1 -->
+            <?php
+            $query = "SELECT * FROM desafios";
+            $result = mysqli_query($conn, $query);
 
-                $desafio_id = $row['id'];
-                $meta = $row['quantidade_minima'];
+            if ($result && mysqli_num_rows($result) > 0) {
+                while ($row = mysqli_fetch_assoc($result)) {
 
-                // Conta quantas vezes o usuário já enviou esse desafio
-                $user_id = $_SESSION['id_user'];
-                $sqlProgresso = mysqli_query(
-                    $conn,
-                    "SELECT COUNT(*) AS total FROM desafios_usuario 
+                    $desafio_id = $row['id'];
+                    $meta = $row['quantidade_minima'];
+
+                    // Conta quantas vezes o usuário já enviou esse desafio
+                    $user_id = $_SESSION['id_user'];
+                    $sqlProgresso = mysqli_query(
+                        $conn,
+                        "SELECT COUNT(*) AS total FROM desafios_usuario 
                                     WHERE user_id = '$user_id' AND desafio_id = '$desafio_id'"
-                );
-                $dados = mysqli_fetch_assoc($sqlProgresso);
+                    );
+                    $dados = mysqli_fetch_assoc($sqlProgresso);
 
-                $concluido = $dados['total']; // progresso atual
-                $porcentagem = min(100, ($concluido / $meta) * 100); // barra não passa de 100%
+                    $concluido = $dados['total']; // progresso atual
+                    $porcentagem = min(100, ($concluido / $meta) * 100); // barra não passa de 100%
 
-                $completo = ($concluido >= $meta); // true quando o desafio for finalizado
+                    $completo = ($concluido >= $meta); // true quando o desafio for finalizado
 
-                $sqlPontuacao = mysqli_query(
-                    $conn,
-                    "SELECT pontos FROM desafios WHERE id = '$desafio_id'"
-                );
-                $pontosDesafio = mysqli_fetch_assoc($sqlPontuacao)['pontos'];
+                    $sqlPontuacao = mysqli_query(
+                        $conn,
+                        "SELECT pontos FROM desafios WHERE id = '$desafio_id'"
+                    );
+                    $pontosDesafio = mysqli_fetch_assoc($sqlPontuacao)['pontos'];
 
-                $sqlStatus = mysqli_query($conn, "
+                    $sqlStatus = mysqli_query($conn, "
     SELECT status FROM desafios_usuario 
     WHERE user_id='$user_id' AND desafio_id='$desafio_id' 
     ORDER BY id DESC LIMIT 1
 ");
-                $status = mysqli_fetch_assoc($sqlStatus)['status'] ?? null;
+                    $status = mysqli_fetch_assoc($sqlStatus)['status'] ?? null;
 
-                $classeCard = "";
-                $botao = "";
-                // ==================== STATUS ====================
-
-                // ainda não concluiu meta
-                if ($concluido < $meta) {
                     $classeCard = "";
-                    $botao = '
+                    $botao = "";
+                    // ==================== STATUS ====================
+
+                    // ainda não concluiu meta
+                    if ($concluido < $meta) {
+                        $classeCard = "";
+                        $botao = '
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal' . $desafio_id . '">
             Enviar desafio
         </button>';
-                }
-                // concluiu meta mas ainda está em verificação
-                elseif ($status == "pendente" || !$status) {
-                    $classeCard = "pendente-card";
-                    $botao = '<button class="btn btn-warning w-100" disabled>⏳ Em análise</button>';
-                }
-                // aprovado → libera os pontos para resgatar
-                elseif ($status == "concluido") {
-                    $classeCard = "aprovado-card";
-                    $botao = "
+                    }
+                    // concluiu meta mas ainda está em verificação
+                    elseif ($status == "pendente" || !$status) {
+                        $classeCard = "pendente-card";
+                        $botao = '<button class="btn btn-warning w-100" disabled>⏳ Em análise</button>';
+                    }
+                    // aprovado → libera os pontos para resgatar
+                    elseif ($status == "concluido") {
+                        $classeCard = "aprovado-card";
+                        $botao = "
         <button onclick=\"resgatarPontos($desafio_id, $pontosDesafio)\" class='btn btn-success'>
             Resgatar Pontos
         </button>
     ";
-                }
+                    }
 
-                // reprovado
-                elseif ($status == "reprovado") {
-                    $classeCard = "reprovado-card";
-                    $botao = '<button class="btn btn-danger w-100" disabled>❌ Reprovado</button>';
-                }
+                    // reprovado
+                    elseif ($status == "reprovado") {
+                        $classeCard = "reprovado-card";
+                        $botao = '<button class="btn btn-danger w-100" disabled>❌ Reprovado</button>';
+                    }
 
-        ?>
-                <div class="card-desafio <?= $classeCard ?> <?= $completo ? 'concluido' : '' ?>">
-                    <div class="card-left">
-                        <img src="<?= $row['imagem'] ?>" style="width: 30%;">
-                        <div class="desafio-info">
-                            <h3><?= $row['titulo'] ?></h3>
-                            <p><?= $row['descricao'] ?></p>
+            ?>
+                    <div class="card-desafio <?= $classeCard ?> <?= $completo ? 'concluido' : '' ?>">
+                        <div class="card-left">
+                            <img src="<?= $row['imagem'] ?>" style="width: 30%;">
+                            <div class="desafio-info">
+                                <h3><?= $row['titulo'] ?></h3>
+                                <p><?= $row['descricao'] ?></p>
 
-                            <div class="progress">
-                                <div class="progress-bar" style="width: <?= $porcentagem ?>%;"></div>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: <?= $porcentagem ?>%;"></div>
+                                </div>
+
+                                <small><?= $concluido ?>/<?= $meta ?> concluídas</small>
+
                             </div>
+                        </div>
 
-                            <small><?= $concluido ?>/<?= $meta ?> concluídas</small>
+                        <div>
+                            <span class="recompensa">+ <?= $row['pontos'] ?> Pontos</span><br><br>
+
+                            <?php if ($completo): ?>
+                                <?= $botao ?>
+                            <?php else: ?>
+
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal<?= $desafio_id ?>">
+                                    Ver desafio
+                                </button>
+                            <?php endif; ?>
 
                         </div>
                     </div>
-
-                    <div>
-                        <span class="recompensa">+ <?= $row['pontos'] ?> Pontos</span><br><br>
-
-                        <?php if ($completo): ?>
-                            <?= $botao ?>
-                        <?php else: ?>
-
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal<?= $desafio_id ?>">
-                                Ver desafio
-                            </button>
-                        <?php endif; ?>
-
-                    </div>
-                </div>
-                <!-- Button trigger modal -->
+                    <!-- Button trigger modal -->
 
 
-                <!-- Modal -->
-                <div class="modal fade" id="exampleModal<?= $desafio_id ?>" tabindex="-1" aria-labelledby="exampleModalLabel<?= $desafio_id ?>" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h1 class="modal-title fs-5" id="exampleModalLabel<?= $desafio_id ?>"><?= $row['titulo'] ?></h1>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                            </div>
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModal<?= $desafio_id ?>" tabindex="-1" aria-labelledby="exampleModalLabel<?= $desafio_id ?>" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel<?= $desafio_id ?>"><?= $row['titulo'] ?></h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
 
-                            <form action="salvar_desafio.php" method="POST" enctype="multipart/form-data">
-                                <div class="modal-body">
-                                    <div class="mb-3">
-                                        <input type="hidden" name="desafio_id" value="<?= $row['id'] ?>">
+                                <form action="salvar_desafio.php" method="POST" enctype="multipart/form-data">
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <input type="hidden" name="desafio_id" value="<?= $row['id'] ?>">
 
-                                        <label class="form-label fw-bold">Foto da coleta</label><br>
+                                            <label class="form-label fw-bold">Foto da coleta</label><br>
 
-                                        <!-- INPUT OCULTO -->
-                                        <input type="file" name="foto" id="cameraInput" accept="image/*" style="display:none">
+                                            <!-- INPUT OCULTO -->
+                                            <input type="file" name="foto" id="cameraInput" accept="image/*" style="display:none">
 
-                                        <!-- BOTÃO QUE ABRE A CÂMERA -->
-                                        <button type="button" class="btn btn-primary" id="btnAbrirCamera">
-                                            📸 Tirar Foto
-                                        </button>
+                                            <!-- BOTÃO QUE ABRE A CÂMERA -->
+                                            <button type="button" class="btn btn-primary" id="btnAbrirCamera">
+                                                📸 Tirar Foto
+                                            </button>
 
-                                        <!-- ÁREA DA PRÉ-VISUALIZAÇÃO -->
-                                        <div id="previewArea" class="mt-3" style="display:none; position:relative; width:200px;">
-                                            <img id="previewImg" src="" style="width:100%; border-radius:8px;">
+                                            <!-- ÁREA DA PRÉ-VISUALIZAÇÃO -->
+                                            <div id="previewArea" class="mt-3" style="display:none; position:relative; width:200px;">
+                                                <img id="previewImg" src="" style="width:100%; border-radius:8px;">
 
-                                            <!-- BOTÃO EXCLUIR FOTO -->
-                                            <button type="button" id="btnExcluirFoto"
-                                                style="
+                                                <!-- BOTÃO EXCLUIR FOTO -->
+                                                <button type="button" id="btnExcluirFoto"
+                                                    style="
                                                     position:absolute;
                                                     top:-8px; right:-8px;
                                                     background:red; 
@@ -523,27 +525,38 @@ if (isset($_POST['finalizar'])) {
                                                     cursor:pointer;
                                                     box-shadow:0 0 8px rgba(0,0,0,.5);
                                                 ">
-                                                X
-                                            </button>
+                                                    X
+                                                </button>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="submit" class="btn btn-primary">Enviar</button>
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-                                </div>
-                            </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-primary">Enviar</button>
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     </div>
-                </div>
-        <?php
+            <?php
+                }
+            } else {
+                echo "Nenhum desafio disponível no momento.";
             }
         } else {
-            echo "Nenhum desafio disponível no momento.";
+            ?>
+            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:">
+                    <use xlink:href="#exclamation-triangle-fill" />
+                </svg>
+                <div>
+                    Por favor, faça login para acessar suas recompensas.
+                </div>
+            </div>
+        <?php
         }
         ?>
-
 
 
 

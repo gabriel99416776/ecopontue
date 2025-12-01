@@ -4,6 +4,14 @@ session_start(); // precisa existir para acessar $_SESSION
 
 $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuário cadastrado
 
+
+
+$queryColetas = $conn->query("SELECT COUNT(*) AS total_coletas FROM coletas");
+$totalColetas = $queryColetas->fetch_assoc()['total_coletas'];
+
+// total de usuários
+$queryUsuarios = $conn->query("SELECT COUNT(*) AS total_usuarios FROM users");
+$totalUsuarios = $queryUsuarios->fetch_assoc()['total_usuarios'];
 ?>
 
 
@@ -18,6 +26,7 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
 
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <style>
         body {
@@ -151,10 +160,90 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
             width: 40%;
             margin: 30px auto 30px;
         }
+
         @media (max-width: 900px) {
             .alert {
                 width: 100%;
             }
+
+        }
+
+
+        @-webkit-keyframes scroll {
+            0% {
+                -webkit-transform: translateX(0);
+                transform: translateX(0);
+            }
+
+            100% {
+                -webkit-transform: translateX(calc(-250px * 7));
+                transform: translateX(calc(-250px * 7));
+            }
+        }
+
+        @keyframes scroll {
+            0% {
+                -webkit-transform: translateX(0);
+                transform: translateX(0);
+            }
+
+            100% {
+                -webkit-transform: translateX(calc(-250px * 7));
+                transform: translateX(calc(-250px * 7));
+            }
+        }
+
+        .client-slider {
+            background: white;
+            box-shadow: 0px 0px 30px -1px rgba(0, 0, 0, 0.75);
+            -webkit-box-shadow: 0px 0px 30px -1px rgba(0, 0, 0, 0.75);
+            -moz-box-shadow: 0px 0px 30px -1px rgba(0, 0, 0, 0.75);
+            height: 100px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 30px;
+            position: relative;
+        }
+
+        .client-slider::before,
+        .client-slider::after {
+            background: -webkit-gradient(linear, left top, right top, from(white), to(rgba(255, 255, 255, 0)));
+            background: linear-gradient(to right, white 0%, rgba(255, 255, 255, 0) 100%);
+            content: "";
+            height: 100px;
+            position: absolute;
+            width: 200px;
+            z-index: 2;
+        }
+
+        .client-slider::after {
+            right: 0;
+            top: 0;
+            -webkit-transform: rotateZ(180deg);
+            transform: rotateZ(180deg);
+        }
+
+        .client-slider::before {
+            left: 0;
+            top: 0;
+        }
+
+        .client-slider .client-slide-track {
+            -webkit-animation: scroll 40s linear infinite;
+            animation: scroll 40s linear infinite;
+            display: -webkit-box;
+            display: flex;
+            width: calc(250px * 14);
+        }
+
+        .client-slider .client-slide {
+            height: 100px;
+            width: 250px;
+        }
+
+        .counter-section-parceiro {
+
+            padding: 60px
         }
     </style>
 </head>
@@ -263,28 +352,86 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
     </section>
 
     <!-- CONTADORES -->
+    <!-- CONTADORES -->
     <section class="counter-area text-center">
         <div class="container">
             <h2 class="fw-bold mb-4">Impacto do EcoPontue</h2>
 
             <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="counter-box">12.450</div>
-                    <p>Itens coletados</p>
+                <div class="col-md-6">
+                    <div class="counter-box">
+                        <?= number_format($totalColetas, 0, ',', '.'); ?>
+                    </div>
+                    <p style="font-weight: bold;">Itens Reciclados</p>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="counter-box">3.980</div>
-                    <p>Usuários ativos</p>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="counter-box">27</div>
-                    <p>Mutirões realizados</p>
+                <div class="col-md-6">
+                    <div class="counter-box">
+                        <?= number_format($totalUsuarios, 0, ',', '.'); ?>
+                    </div>
+                    <p style="font-weight: bold;">Usuários cadastrados</p>
                 </div>
             </div>
         </div>
     </section>
+
+
+
+    <section class="counter-section-parceiro text-center">
+        <div class="container">
+            <h2 class="fw-bold mb-4">Nossas Parceiras</h2>
+
+            <div class="client-slider">
+                <div class="client-slide-track">
+
+                    <div class="client-slide">
+                        <img src="assets/empresa1.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa2.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa3.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa4.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa5.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa6.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa7.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa1.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa2.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa3.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa4.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa5.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa6.png" height="100" width="250" alt="" />
+                    </div>
+                    <div class="client-slide">
+                        <img src="assets/empresa7.png" height="100" width="250" alt="" />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
 
     <?php include 'footer.php'; ?>
     <!-- Bootstrap 5.3 JS -->

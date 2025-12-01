@@ -263,78 +263,91 @@ $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuári
 
     <div class="container-recompensas">
         <?php
+        if ($logado) {
+            $query = $conn->prepare("SELECT * FROM users WHERE id = ?");;
+            $query->bind_param("i", $_SESSION['id_user']);
+            $query->execute();
+            $result = $query->get_result();
 
-        $query = $conn->prepare("SELECT * FROM users WHERE id = ?");;
-        $query->bind_param("i", $_SESSION['id_user']);
-        $query->execute();
-        $result = $query->get_result();
-
-        if ($result->num_rows > 0) {
-            while ($row = $result->fetch_assoc()) {
+            if ($result->num_rows > 0) {
+                while ($row = $result->fetch_assoc()) {
 
 
 
         ?>
-                <!-- SALDO DO USUÁRIO -->
-                <div class="saldo-box">
-                    <p>Seu saldo de pontos</p>
-                    <h1><?= $row['pontos_gerais'] ?> pts</h1>
+                    <!-- SALDO DO USUÁRIO -->
+                    <div class="saldo-box">
+                        <p>Seu saldo de pontos</p>
+                        <h1><?= $row['pontos_gerais'] ?> pts</h1>
+                    </div>
+            <?php }
+            } ?>
+            <!-- LISTA DE RECOMPENSAS -->
+            <div class="rewards-grid">
+
+                <div class="reward-card">
+                    <img src="https://i.imgur.com/Rn2fTJD.jpg">
+                    <div class="reward-title">TV LG 55"</div>
+                    <div class="reward-points">10.000 pontos</div>
+                    <button class="btn-resgatar">Resgatar</button>
                 </div>
-        <?php }
-        } ?>
-        <!-- LISTA DE RECOMPENSAS -->
-        <div class="rewards-grid">
 
-            <div class="reward-card">
-                <img src="https://i.imgur.com/Rn2fTJD.jpg">
-                <div class="reward-title">TV LG 55"</div>
-                <div class="reward-points">10.000 pontos</div>
-                <button class="btn-resgatar">Resgatar</button>
+                <div class="reward-card">
+                    <img src="https://i.imgur.com/S2qv7UB.jpg">
+                    <div class="reward-title">PlayStation 5</div>
+                    <div class="reward-points">14.500 pontos</div>
+                    <button class="btn-resgatar">Resgatar</button>
+                </div>
+
+                <div class="reward-card">
+                    <img src="https://i.imgur.com/6wFJ3Jr.jpg">
+                    <div class="reward-title">AirFryer Mondial</div>
+                    <div class="reward-points">3.200 pontos</div>
+                    <button class="btn-resgatar">Resgatar</button>
+                </div>
+
+                <div class="reward-card">
+                    <img src="https://i.imgur.com/gKwpJ5w.jpg">
+                    <div class="reward-title">Echo Dot Alexa</div>
+                    <div class="reward-points">5.000 pontos</div>
+                    <button class="btn-resgatar">Resgatar</button>
+                </div>
+
+                <div class="reward-card">
+                    <img src="https://i.imgur.com/IwcNEoi.jpg">
+                    <div class="reward-title">Vale compras R$100</div>
+                    <div class="reward-points">2.000 pontos</div>
+                    <button class="btn-resgatar">Resgatar</button>
+                </div>
+
+                <div class="reward-card">
+                    <img src="https://i.imgur.com/e3RW7ng.jpg">
+                    <div class="reward-title">Fone Bluetooth</div>
+                    <div class="reward-points">1.400 pontos</div>
+                    <button class="btn-resgatar">Resgatar</button>
+                </div>
+
             </div>
-
-            <div class="reward-card">
-                <img src="https://i.imgur.com/S2qv7UB.jpg">
-                <div class="reward-title">PlayStation 5</div>
-                <div class="reward-points">14.500 pontos</div>
-                <button class="btn-resgatar">Resgatar</button>
-            </div>
-
-            <div class="reward-card">
-                <img src="https://i.imgur.com/6wFJ3Jr.jpg">
-                <div class="reward-title">AirFryer Mondial</div>
-                <div class="reward-points">3.200 pontos</div>
-                <button class="btn-resgatar">Resgatar</button>
-            </div>
-
-            <div class="reward-card">
-                <img src="https://i.imgur.com/gKwpJ5w.jpg">
-                <div class="reward-title">Echo Dot Alexa</div>
-                <div class="reward-points">5.000 pontos</div>
-                <button class="btn-resgatar">Resgatar</button>
-            </div>
-
-            <div class="reward-card">
-                <img src="https://i.imgur.com/IwcNEoi.jpg">
-                <div class="reward-title">Vale compras R$100</div>
-                <div class="reward-points">2.000 pontos</div>
-                <button class="btn-resgatar">Resgatar</button>
-            </div>
-
-            <div class="reward-card">
-                <img src="https://i.imgur.com/e3RW7ng.jpg">
-                <div class="reward-title">Fone Bluetooth</div>
-                <div class="reward-points">1.400 pontos</div>
-                <button class="btn-resgatar">Resgatar</button>
-            </div>
-
+    </div>
+<?php
+        } else {
+?>
+    <div class="alert alert-warning d-flex align-items-center" role="alert">
+        <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Warning:">
+            <use xlink:href="#exclamation-triangle-fill" />
+        </svg>
+        <div>
+            Por favor, faça login para acessar suas recompensas.
         </div>
     </div>
+<?php
+        }
+?>
 
 
 
-
-    <!-- Bootstrap 5.3 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap 5.3 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
 </body>
