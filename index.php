@@ -3,6 +3,8 @@ include 'bd.php';
 session_start(); // precisa existir para acessar $_SESSION
 
 $logado = isset($_SESSION['id_user']); // usuario_id é o id do login do usuário cadastrado
+$permissao = $_SESSION['permissao'] ?? null;
+
 
 
 

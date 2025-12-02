@@ -3,59 +3,66 @@
         body {
             padding-top: 100px;
         }
-       .navbar .navbar-brand img {
-           width: 250px;
-       }  
-       .navbar-toggler{
-        background-color: #21561F;
-       } 
+
+        .navbar .navbar-brand img {
+            width: 250px;
+        }
+
+        .navbar-toggler {
+            background-color: #21561F;
+        }
     }
-    
-</style>  
-  
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark">
-      <div class="container">
+</style>
 
-          <!-- LOGO -->
-          <a class="navbar-brand d-flex align-items-center" href="#">
-              <img src="assets/logo.png">
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
 
-          </a>
+        <!-- LOGO -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="assets/logo.png">
 
-          <!-- BOTÃO OFFCANVAS (aparece no mobile) -->
-          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
-              <span class="navbar-toggler-icon"></span>
-          </button>
+        </a>
 
-          <!-- MENU NORMAL (desktop) -->
-          <div class="collapse navbar-collapse">
-              <ul class="navbar-nav ms-auto align-items-center gap-3">
-                  <li class="nav-item"><a class="nav-link" href="index.php">Início</a></li>
-                  <li class="nav-item"><a class="nav-link" href="rank.php">Rank</a></li>
-                  <li class="nav-item"><a class="nav-link" href="desafios.php">Desafios</a></li>
-                  <li class="nav-item"><a class="nav-link" href="recompensas.php">Recompensas</a></li>
-                  <li class="nav-item dropdown">
-                      <?php if ($logado) { ?>
+        <!-- BOTÃO OFFCANVAS (aparece no mobile) -->
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMobile">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                          <a class="btn-login dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                              <?= $_SESSION['nome_user'] ?>
-                          </a>
+        <!-- MENU NORMAL (desktop) -->
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto align-items-center gap-3">
+                <li class="nav-item"><a class="nav-link" href="index.php">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="rank.php">Rank</a></li>
+                <li class="nav-item"><a class="nav-link" href="desafios.php">Desafios</a></li>
+                <li class="nav-item"><a class="nav-link" href="recompensas.php">Recompensas</a></li>
+                <li class="nav-item dropdown">
+                    <?php 
+                    
+                    
+                    if ($logado) { ?>
 
-                          <ul class="dropdown-menu dropdown-menu-end">
-                              <li><a class="dropdown-item" href="painel.php">Painel</a></li>
-                              <li><a class="dropdown-item text-danger" href="logout.php">Sair</a></li>
-                          </ul>
+                        <a class="btn-login dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <?= $_SESSION['nome_user'] ?>
+                        </a>
 
-                      <?php } else { ?>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="painel.php">Painel</a></li>
+                            <?php if ($permissao === 'admin') { ?>
+                                <li><a class="dropdown-item" href="painel_adm.php">Painel ADM</a></li>
+                            <?php } ?>
+                            <li><a class="dropdown-item text-danger" href="logout.php">Sair</a></li>
+                        </ul>
 
-                          <a class="btn-login" href="login.php">Login</a>
+                    <?php } else { ?>
 
-                      <?php } ?>
-                  </li>
+                        <a class="btn-login" href="login.php">Login</a>
 
-              </ul>
-          </div>
+                    <?php } ?>
+                </li>
 
-      </div>
-  </nav>
+            </ul>
+        </div>
+
+    </div>
+</nav>
